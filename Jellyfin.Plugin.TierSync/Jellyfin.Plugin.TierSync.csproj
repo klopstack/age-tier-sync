@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Age Tier Sync: applies the authentik age-tier parental policy
+       (AllowedTags / MaxParentalRating) at every LDAP login.
+       Versioning lives in ../Directory.Build.props. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Jellyfin.Plugin.TierSync</RootNamespace>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Library project: without this, NuGet dependency dlls (Novell LDAP)
+         appear in deps.json but are NOT copied to the output folder. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Server-provided; never ship these dlls in the plugin folder. -->
+    <PackageReference Include="Jellyfin.Controller" Version="12.4.0" ExcludeAssets="runtime" />
+    <!-- Self-contained LDAP client, same package the LDAP-Auth plugin uses;
+         its dll IS shipped (listed in ../build.yaml artifacts). -->
+    <PackageReference Include="Novell.Directory.Ldap.NETStandard" Version="3.6.0" />
+  </ItemGroup>
+
+</Project>

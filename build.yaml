@@ -1,0 +1,23 @@
+---
+name: "Age Tier Sync"
+guid: "30a3dd1b-ad79-449f-bf7b-db3e21b17c18"
+version: "1.0.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Applies the authentik age-tier parental policy (AllowedTags / MaxParentalRating) to Jellyfin accounts at every LDAP login."
+description: >
+  Companion to a CasC-style authentik deployment: on each successful login the
+  plugin reads the user's tier group membership (kids / teens / adults) from the
+  authentik LDAP outpost and converges UserPolicy.AllowedTags and
+  MaxParentalRating to that tier. Connection settings are reused live from the
+  LDAP-Auth plugin's configuration, so the LDAP bind secret exists exactly once.
+  Jellyfin administrators, local-provider accounts and users in no tier group
+  are never touched; a failed lookup keeps the existing policy (logged).
+category: "Authentication"
+owner: "klopstack"
+artifacts:
+  - "Jellyfin.Plugin.TierSync.dll"
+  - "Novell.Directory.Ldap.NETStandard.dll"
+changelog: >
+  1.0.0: initial release. Login-time tier policy sync verified against
+  Jellyfin 12.4 with live LDAP-Auth 24 config and authentik LDAP outpost.
